@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skeleton</title>
+<link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/BibliotecaMusical/refs/heads/main/BibliotecaMusical.png">
+<link href="https://fonts.cdnfonts.com/css/product-sans" rel="stylesheet">
+<style>
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: #333333;
+    font-family: 'Product Sans', sans-serif;
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .musicCard {
+    background: #111;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .responsive-canvas {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: block;
+    border-radius: 10px;
+    background: #000;
+  }
+  
+  .fileNameDisplay {
+    font-size: 12px;
+    margin: 5px 0;
+    color: #fff;
+  }
+  .progress-container {
+    width: 100%;
+    height: 18px;
+    background: #222;
+    border-radius: 9px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 10px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .progress-container.show { opacity: 1; }
+  .progress-container span {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #fff;
+    z-index: 2;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #00aaff;
+    border-radius: 9px 0 0 9px;
+    transition: width 0.1s linear, background 0.5s ease;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+.detail-wrapper > summary {
+    background: #222;
+    color: #fff;
+    padding: 12px 15px;
+    border: 2px solid #333;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+    transition: border-color 0.3s, background 0.3s;
+    list-style: none;
+}
+
+.detail-wrapper > summary:hover {
+    border-color: #555;
+    background: #181818;
+}
+
+.detail-wrapper > summary::after {
+    content: "▼";
+    float: right;
+    font-size: 14px;
+    transition: transform 0.3s;
+}
+
+.detail-wrapper > summary.open::after {
+    transform: rotate(180deg);
+}
+  .contentWrapper {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
+  }
+  .contentWrapper.open {
+    max-height: 2000px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  h1 { text-align: center; }
+  h5 { text-align: justify; }
+  
+  
+  /* ESTILO NOVEDADES */
+
+.palabra-marcada {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+.punto-novedad {
+    position: absolute !important;
+
+    width: 8px !important;
+    height: 8px !important;
+
+    min-width: 8px !important;
+    min-height: 8px !important;
+    max-width: 8px !important;
+    max-height: 8px !important;
+
+    aspect-ratio: 1 / 1 !important;
+
+    display: block !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    top: -6px !important;
+    right: -9px !important;
+
+    box-sizing: border-box !important;
+
+    box-shadow: none !important;
+
+    line-height: 0 !important;
+
+    pointer-events: none !important;
+}
+  
+.punto-novedad {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  animation: puntoNovedad 1.5s ease-in-out infinite;
+
+  box-shadow:
+    0 0 6px rgba(255,255,255,.8),
+    0 0 12px currentColor;
+}
+
+@keyframes puntoNovedad {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: .65;
+  }
+}
+
+glass-button{
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* AD */
+
+    .mini-browser {
+      width: 300px;
+      height: 250px;
+      border: 1px solid #ccc;
+      overflow: hidden;
+    }
+
+    .mini-browser iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    
+
+.contenedor-script {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedor-script summary-nule {
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    list-style-position: inside;
+    padding: 10px;
+    color: gray;
+}
+
+.contenedor-script summary-nule::marker {
+    color: gray;
+}
+
+.contenedor-script summary-nule::after {
+    content: "Ocultar publicidad";
+}
+
+.contenedor-script:not([open]) summary-nule::after {
+    content: "Mostrar publicidad";
+}
+
+.contenido-script {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.summary-nule {
+    all: revert;
+    display: list-item;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    color: gray;
+    list-style-position: inside;
+}
+
+.summary-nule::marker {
+    color: gray;
+}
+
+.summary-nule::after {
+    content: "Ocultar publicidad";
+}
+
+.contenedor-script:not([open]) .summary-nule::after {
+    content: "Mostrar publicidad";
+}
+
+/* ad */
+</style>
+<style>.ts-sk-root { --ts-sk-color: #555555; background: #333333; }
+.ts-sk-root, .ts-sk-root * { box-sizing: border-box; }
+.ts-sk-root *::before, .ts-sk-root *::after { visibility: hidden !important; }
+.ts-sk-text { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; user-select: none; }
+.ts-sk-lines { display: inline; }
+.ts-sk-line { display: inline-block; max-width: 100%; vertical-align: -0.12em; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; user-select: none; }
+.ts-sk-surface { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none !important; user-select: none; }
+.ts-sk-text, .ts-sk-line { border-radius: 4px; }
+.ts-sk-text, .ts-sk-line, .ts-sk-surface { animation: ts-sk-pulse 1.25s ease-in-out infinite; }
+@keyframes ts-sk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }</style></head><body class="ts-sk-root">
+
+<h1><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:249px;height:27px;"></span></span></h1>
+<h5><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:1035px;height:11px;"></span></span></h5>
+
+<div class="detail-wrapper">
+  <summary class="summary"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:77px;height:15px;"></span></span></summary>
+  
+</div>
+
+
+<div class="detail-wrapper">
+  <summary class="summary"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:168px;height:15px;"></span></span></summary>
+  
+</div>
+
+<div class="detail-wrapper">
+  <summary class="summary"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:68px;height:15px;"></span></span></summary>
+  
+</div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+</body></html>
